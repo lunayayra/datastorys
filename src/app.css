@@ -1,33 +1,34 @@
-/* Globale Styles: wenige Variablen, gut lesbare Typografie, Dark Mode automatisch. */
+/*
+  Globaler Stil – Richtung "dunkles Daten-Labor":
+  dunkler Grund, gebrochenes Weiß, eine grelle Akzentfarbe, Körnung,
+  breite fette Grotesk für Überschriften, Monospace für kleine Labels.
+*/
+
+/* Schriften liegen lokal im Projekt (npm-Pakete), keine Anfragen an Google Fonts. */
+@import '@fontsource-variable/archivo/wdth.css'; /* Grotesk mit Breiten-Achse (schmal ↔ breit) */
+@import '@fontsource-variable/jetbrains-mono';
 
 :root {
-	--bg: #fdfcf9;
-	--text: #1d1d1f;
-	--muted: #5f6368;
-	--line: #e4e1da;
-	--card: #ffffff;
-	--accent: #c2410c; /* warmes Orange für Links & Akzente */
-	--accent-soft: #fde8dc;
+	--bg: #0e0e0d;
+	--bg-raised: #181816;
+	--text: #ecebe4; /* gebrochenes Weiß, weicher als #fff */
+	--muted: #8b8a83;
+	--line: #2c2c29;
+	--accent: #e0307a; /* Magenta: Signalfarbe für Punkte, Links, Hervorhebungen */
+	--accent-tief: #7a1033; /* Bordeaux: große Flächen, z. B. Hover der Projektzeilen */
+	--accent-ink: #0e0e0d; /* Text auf Magenta-Flächen */
 
-	--font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-	--font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+	--font-display: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+	--font-body: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+	--font-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
 
-	--measure: 40rem; /* Zeilenlänge für Fließtext (~65–75 Zeichen) */
-	--wide: 64rem; /* Breite für Grafiken & Kartenraster */
+	--measure: 38rem; /* Zeilenlänge für Fließtext */
+	--wide: 76rem;
+	--pad: clamp(1.25rem, 4vw, 3rem); /* Seitenrand wächst mit dem Bildschirm */
 
-	color-scheme: light dark;
-}
+	--ease: cubic-bezier(0.2, 0.7, 0.1, 1);
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--bg: #151515;
-		--text: #ececec;
-		--muted: #a3a3a3;
-		--line: #2f2f2f;
-		--card: #1e1e1e;
-		--accent: #fb923c;
-		--accent-soft: #3b2413;
-	}
+	color-scheme: dark;
 }
 
 *,
@@ -38,33 +39,55 @@
 
 html {
 	-webkit-text-size-adjust: 100%;
+	scroll-behavior: smooth;
 }
 
 body {
 	margin: 0;
 	background: var(--bg);
 	color: var(--text);
-	font-family: var(--font-sans);
-	font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); /* wächst sanft mit dem Bildschirm */
-	line-height: 1.65;
+	font-family: var(--font-body);
+	font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Filmkorn über der ganzen Seite (SVG-Rauschen, klickt man durch) */
+body::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	pointer-events: none;
+	opacity: 0.09;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+	background: var(--accent);
+	color: var(--accent-ink);
 }
 
 h1,
 h2,
 h3 {
-	font-family: var(--font-serif);
-	line-height: 1.2;
+	font-family: var(--font-display);
+	font-weight: 800;
+	font-stretch: 112%;
+	text-transform: uppercase;
+	letter-spacing: -0.02em;
+	line-height: 0.95;
 	text-wrap: balance;
 }
 
 h1 {
-	font-size: clamp(2rem, 1.5rem + 2.5vw, 3.25rem);
-	margin: 0 0 0.5em;
+	font-size: clamp(2.6rem, 1.5rem + 5.5vw, 6.5rem);
+	margin: 0 0 0.4em;
 }
 
 h2 {
-	font-size: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
-	margin: 2em 0 0.5em;
+	font-size: clamp(1.6rem, 1.2rem + 2vw, 2.8rem);
+	margin: 2.2em 0 0.6em;
 }
 
 p {
@@ -72,17 +95,20 @@ p {
 }
 
 a {
-	color: var(--accent);
-	text-underline-offset: 0.15em;
+	color: var(--text);
+	text-decoration-color: var(--accent);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+	transition: color 0.2s;
 }
 
 a:hover {
-	text-decoration-thickness: 2px;
+	color: var(--accent);
 }
 
 :focus-visible {
-	outline: 3px solid var(--accent);
-	outline-offset: 2px;
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
 }
 
 img,
@@ -91,38 +117,79 @@ svg {
 	height: auto;
 }
 
-/* Hilfsklassen für Seitenbreiten */
+code {
+	font-family: var(--font-mono);
+	font-size: 0.85em;
+	background: var(--bg-raised);
+	border: 1px solid var(--line);
+	padding: 0.1em 0.35em;
+	border-radius: 3px;
+}
+
+/* ---------- Hilfsklassen ---------- */
+
 .prose {
-	max-width: var(--measure);
+	max-width: calc(var(--measure) + 2 * var(--pad));
 	margin-inline: auto;
-	padding-inline: 1.25rem;
+	padding-inline: var(--pad);
 }
 
 .wide {
-	max-width: var(--wide);
+	max-width: calc(var(--wide) + 2 * var(--pad));
 	margin-inline: auto;
-	padding-inline: 1.25rem;
+	padding-inline: var(--pad);
 }
 
-.kicker {
-	font-size: 0.85rem;
-	font-weight: 600;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
+/* Kleines Monospace-Label in eckigen Klammern, z. B. [projekte] */
+.label {
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	font-weight: 400;
+	letter-spacing: 0.02em;
+	text-transform: lowercase;
 	color: var(--muted);
-	margin: 0 0 0.5rem;
+	margin: 0 0 1rem;
+}
+.label::before {
+	content: '[';
+}
+.label::after {
+	content: ']';
 }
 
 .hinweis {
-	background: var(--accent-soft);
-	border-left: 4px solid var(--accent);
-	padding: 0.75rem 1rem;
-	border-radius: 0 6px 6px 0;
+	font-family: var(--font-mono);
+	font-size: 0.85rem;
+	border: 1px dashed var(--accent);
+	color: var(--accent);
+	padding: 0.85rem 1rem;
+}
+
+/* Elemente mit use:reveal blenden beim Hineinscrollen ein (siehe src/lib/reveal.js) */
+.reveal {
+	opacity: 0;
+	transform: translateY(1.5rem);
+	transition:
+		opacity 0.9s var(--ease),
+		transform 0.9s var(--ease);
+}
+.reveal.sichtbar {
+	opacity: 1;
+	transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	* {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
 		transition: none !important;
 		animation: none !important;
+	}
+	.reveal {
+		opacity: 1;
+		transform: none;
 	}
 }

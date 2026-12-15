@@ -64,10 +64,12 @@
 	}
 	text {
 		fill: var(--muted);
-		font-size: 0.75rem;
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
 	}
 	figcaption {
-		font-size: 0.85rem;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
 		color: var(--muted);
 		margin-top: 0.5rem;
 	}

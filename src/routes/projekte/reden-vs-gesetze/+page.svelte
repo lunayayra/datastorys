@@ -1,6 +1,7 @@
 <script>
 	import BeispielDiagramm from '#lib/components/BeispielDiagramm.svelte';
 	import { formatDatum, projekte } from '#lib/projects.js';
+	import { reveal } from '#lib/reveal.js';
 
 	const projekt = projekte.find((p) => p.slug === 'reden-vs-gesetze');
 
@@ -20,17 +21,16 @@
 	<meta name="description" content={projekt?.beschreibung} />
 </svelte:head>
 
-<article>
-	<header class="prose">
-		<p class="kicker">Projekt · {projekt && formatDatum(projekt.datum)}</p>
+<article class="seite">
+	<header class="wide">
+		<p class="label">projekt 01 · {projekt && formatDatum(projekt.datum).toLowerCase()}</p>
 		<h1>{projekt?.titel}</h1>
 		<p class="lead">{projekt?.beschreibung}</p>
 	</header>
 
 	<div class="prose">
 		<p class="hinweis">
-			Platzhalter – hier entsteht mein erstes Projekt. Das Diagramm unten zeigt erfundene
-			Beispieldaten.
+			platzhalter – hier entsteht mein erstes projekt. das diagramm zeigt erfundene beispieldaten.
 		</p>
 
 		<p>
@@ -39,20 +39,20 @@
 		</p>
 	</div>
 
-	<div class="wide">
+	<div class="wide" use:reveal>
 		<BeispielDiagramm daten={beispiel} titel="Beispieldiagramm mit erfundenen Werten" />
 	</div>
 </article>
 
 <style>
-	.lead {
-		font-size: 1.2em;
-		color: var(--muted);
+	.seite {
+		padding-block: 4rem 6rem;
 	}
-	code {
-		font-size: 0.9em;
-		background: var(--accent-soft);
-		padding: 0.1em 0.35em;
-		border-radius: 4px;
+	.lead {
+		font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem);
+		line-height: 1.35;
+		color: var(--muted);
+		max-width: 40rem;
+		margin-bottom: 4rem;
 	}
 </style>

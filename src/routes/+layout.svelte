@@ -8,12 +8,12 @@
 	let { children } = $props();
 
 	const nav = [
-		{ href: resolve('/'), label: 'Projekte' },
-		{ href: resolve('/methoden'), label: 'Methoden & Ethik' },
-		{ href: resolve('/about'), label: 'Über mich' }
+		{ href: resolve('/'), label: 'projekte' },
+		{ href: resolve('/methoden'), label: 'methoden' },
+		{ href: resolve('/about'), label: 'über mich' }
 	];
 
-	/** Markiert den aktuellen Menüpunkt (wichtig für Screenreader: aria-current). */
+	/** Markiert den aktuellen Menüpunkt (für Screenreader: aria-current). */
 	/** @param {string} href */
 	function aktiv(href) {
 		const pfad = page.url.pathname;
@@ -27,8 +27,8 @@
 
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-<header class="wide">
-	<a class="logo" href={resolve('/')}>Datenstorys</a>
+<header>
+	<a class="logo" href={resolve('/')}>Datenstorys<sup>™</sup></a>
 	<nav aria-label="Hauptnavigation">
 		{#each nav as item (item.href)}
 			<a href={item.href} aria-current={aktiv(item.href) ? 'page' : undefined}>{item.label}</a>
@@ -41,11 +41,25 @@
 </main>
 
 <footer class="wide">
-	<p>
-		© {new Date().getFullYear()} · Gebaut mit
-		<a href="https://svelte.dev">SvelteKit</a> &amp; <a href="https://d3js.org">D3</a> ·
-		<a href={resolve('/methoden')}>Methoden &amp; Ethik</a>
-	</p>
+	<p class="gross">Daten erzählen<br />Geschichten.</p>
+	<div class="spalten">
+		<div>
+			<p class="label">kontakt</p>
+			<!-- Trage hier deine Links ein -->
+			<a href="https://github.com/lunayayra">github</a>
+		</div>
+		<div>
+			<p class="label">seiten</p>
+			<a href={resolve('/about')}>über mich</a><br />
+			<a href={resolve('/methoden')}>methoden &amp; ethik</a>
+		</div>
+		<div>
+			<p class="label">gebaut mit</p>
+			<a href="https://svelte.dev">sveltekit</a><br />
+			<a href="https://d3js.org">d3</a>
+		</div>
+	</div>
+	<p class="copy">© {new Date().getFullYear()} datenstorys</p>
 </footer>
 
 <style>
@@ -56,59 +70,114 @@
 	.skip:focus {
 		left: 1rem;
 		top: 1rem;
-		background: var(--bg);
+		background: var(--accent);
+		color: var(--accent-ink);
 		padding: 0.5rem 1rem;
-		z-index: 10;
+		z-index: 200;
 	}
 
+	/* Kopfzeile schwebt über dem Inhalt; mix-blend-mode hält sie auf jedem Hintergrund lesbar */
 	header {
+		position: sticky;
+		top: 0;
+		z-index: 60;
 		display: flex;
-		flex-wrap: wrap; /* auf dem Handy bricht die Navigation in eine zweite Zeile um */
 		align-items: baseline;
 		justify-content: space-between;
-		gap: 0.5rem 1.5rem;
-		padding-block: 1.25rem;
-		border-bottom: 1px solid var(--line);
+		gap: 1rem;
+		padding: 1.25rem var(--pad);
+		height: var(--kopf-hoehe, 4.5rem);
+		mix-blend-mode: difference;
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		text-transform: uppercase;
+	}
+
+	header a {
+		color: #fff;
+		text-decoration: none;
 	}
 
 	.logo {
-		font-family: var(--font-serif);
-		font-size: 1.35rem;
-		font-weight: 700;
-		color: var(--text);
-		text-decoration: none;
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-stretch: 112%;
+		font-size: 0.95rem;
+		letter-spacing: 0.01em;
+	}
+	.logo sup {
+		font-size: 0.55em;
 	}
 
 	nav {
 		display: flex;
+		gap: 0.25rem 1.5rem;
 		flex-wrap: wrap;
-		gap: 0.25rem 1.25rem;
-		font-size: 0.95rem;
+		justify-content: flex-end;
 	}
 
 	nav a {
-		color: var(--muted);
-		text-decoration: none;
-		padding-block: 0.25rem; /* größere Tippfläche auf Touchscreens */
+		position: relative;
+		padding-block: 0.25rem; /* größere Tippfläche */
 	}
 
-	nav a:hover,
-	nav a[aria-current='page'] {
-		color: var(--text);
-		text-decoration: underline;
-		text-decoration-color: var(--accent);
-		text-decoration-thickness: 2px;
+	/* Unterstrich wächst beim Überfahren von links nach rechts */
+	nav a::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 1px;
+		background: currentColor;
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 0.4s var(--ease);
+	}
+	nav a:hover::after,
+	nav a[aria-current='page']::after {
+		transform: scaleX(1);
 	}
 
 	main {
-		padding-block: 2.5rem 4rem;
 		min-height: 70vh;
 	}
 
 	footer {
 		border-top: 1px solid var(--line);
-		padding-block: 1.5rem 2.5rem;
-		font-size: 0.875rem;
+		padding-block: 5rem 2rem;
+	}
+
+	.gross {
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-stretch: 112%;
+		text-transform: uppercase;
+		letter-spacing: -0.02em;
+		line-height: 0.9;
+		font-size: clamp(2.5rem, 1rem + 7vw, 7.5rem);
+		margin: 0 0 4rem;
+	}
+
+	.spalten {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+		gap: 2rem;
+		font-family: var(--font-mono);
+		font-size: 0.85rem;
+		text-transform: uppercase;
+		line-height: 2;
+	}
+
+	.spalten a {
+		text-decoration: none;
+	}
+
+	.copy {
+		margin: 4rem 0 0;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
 		color: var(--muted);
+		text-transform: uppercase;
 	}
 </style>
